@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUMIÈRE &amp; VERRE — Vitrerie &amp; Volets Roulants d'Exception</title>
+<meta name="description" content="Vitrerie sur mesure et volets roulants haut de gamme. Installation, remplacement, dépannage. Devis gratuit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300&family=Sora:wght@300;400;500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --bg:#f5f8fc;
+  --bg-raise:#e8eef7;
+  --surface:rgba(16,48,86,.05);
+  --surface-strong:rgba(16,48,86,.10);
+  --stroke:rgba(20,60,110,.15);
+  --ink:#0e1c2e;
+  --ink-dim:#4b5f75;
+  --primary:#1273bd;
+  --primary-deep:#0d5a96;
+  --primary-bright:#3aa5e8;
+  --accent:#b0812c;
+  --error:#c93a3a;
+  --success:#1d8a5f;
+  --font-display:"Fraunces",Georgia,serif;
+  --font-body:"Sora",Helvetica,sans-serif;
+  --ease-out:cubic-bezier(.16,1,.3,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.65;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--primary);color:#fff}
+
+/* grain */
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.028;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+a{color:inherit}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--primary);outline-offset:3px;border-radius:4px}
+
+.skip-link{
+  position:absolute;left:1rem;top:-4rem;z-index:10001;background:var(--primary);color:#fff;
+  padding:.75rem 1.25rem;border-radius:8px;font-weight:600;text-decoration:none;transition:top .2s;
+}
+.skip-link:focus{top:1rem}
+
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(1.25rem,4vw,3rem)}
+
+/* ============ NAV ============ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
+  background:rgba(245,248,252,.72);border-bottom:1px solid var(--stroke);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px;max-width:1200px;margin:0 auto;padding:0 clamp(1.25rem,4vw,3rem)}
+.logo{font-family:var(--font-display);font-size:1.3rem;font-weight:600;letter-spacing:.04em;text-decoration:none;display:flex;align-items:center;gap:.6rem}
+.logo svg{flex:none}
+.nav-links{display:flex;gap:.25rem;list-style:none}
+.nav-links a{
+  text-decoration:none;color:var(--ink-dim);font-size:.9rem;font-weight:500;
+  padding:.7rem 1rem;border-radius:8px;transition:color .2s,background .2s;min-height:44px;display:flex;align-items:center;
+}
+.nav-links a:hover{color:var(--ink);background:var(--surface)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  min-height:48px;padding:.8rem 1.7rem;border-radius:999px;border:0;cursor:pointer;
+  font-family:var(--font-body);font-size:.95rem;font-weight:600;text-decoration:none;
+  transition:transform .15s var(--ease-out),box-shadow .25s,background .2s;
+  touch-action:manipulation;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--primary-bright) 0%,var(--primary-deep) 100%);
+  color:#fff;box-shadow:0 6px 30px -8px rgba(18,115,189,.5);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 40px -8px rgba(18,115,189,.65)}
+.btn-primary:active{transform:translateY(0) scale(.98)}
+.btn-ghost{background:var(--surface);color:var(--ink);border:1px solid var(--stroke)}
+.btn-ghost:hover{background:var(--surface-strong)}
+.hero .btn-ghost{
+  background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.55);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  text-shadow:0 1px 8px rgba(10,20,34,.45);
+}
+.hero .btn-ghost:hover{background:rgba(255,255,255,.28)}
+
+/* ============ HERO ============ */
+.hero{position:relative;min-height:100dvh;display:flex;align-items:center;overflow:hidden}
+.hero-bg{
+  position:absolute;inset:0;z-index:0;width:100%;height:100%;
+  object-fit:cover;object-position:72% center;
+  animation:hero-zoom 14s var(--ease-out) both;
+}
+@keyframes hero-zoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+.hero-badges{display:flex;gap:.9rem;flex-wrap:wrap;margin-top:2.6rem;animation:rise .9s var(--ease-out) both .7s}
+.badge{
+  display:flex;align-items:center;gap:.8rem;padding:.9rem 1.2rem;border-radius:14px;
+  background:rgba(255,255,255,.62);border:1px solid var(--stroke);
+  box-shadow:0 8px 24px -12px rgba(14,28,46,.18);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.badge svg{color:var(--primary);flex:none}
+.badge b{display:block;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.badge span{display:block;font-size:.78rem;color:var(--ink-dim)}
+.hero-content{position:relative;z-index:2;padding-top:72px}
+.hero-kicker{
+  display:inline-flex;align-items:center;gap:.6rem;font-size:.78rem;letter-spacing:.22em;
+  text-transform:uppercase;color:#fff;font-weight:600;
+  text-shadow:0 2px 12px rgba(10,20,34,.55);
+  animation:rise .9s var(--ease-out) both .1s;
+}
+.hero-kicker::before{content:"";width:2.5rem;height:1px;background:#fff}
+.hero h1{
+  font-family:"Poppins",var(--font-body);font-weight:700;color:#fff;
+  font-size:clamp(2.5rem,6.5vw,4.8rem);line-height:1.08;letter-spacing:-.01em;
+  margin:1.2rem 0 1.5rem;max-width:14ch;
+  text-shadow:0 3px 22px rgba(10,20,34,.6);
+  animation:rise .9s var(--ease-out) both .25s;
+}
+.hero h1 em{font-style:normal;font-weight:500;color:#cde7ff}
+.hero p{
+  max-width:44ch;color:rgba(255,255,255,.92);font-size:clamp(1rem,1.3vw,1.15rem);
+  text-shadow:0 2px 14px rgba(10,20,34,.6);
+  animation:rise .9s var(--ease-out) both .4s;
+}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2.4rem;animation:rise .9s var(--ease-out) both .55s}
+.hero-scroll{
+  position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);z-index:2;
+  color:var(--ink-dim);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;
+  display:flex;flex-direction:column;align-items:center;gap:.6rem;text-decoration:none;padding:.5rem;
+}
+.hero-scroll::after{content:"";width:1px;height:2.6rem;background:linear-gradient(var(--primary),transparent);animation:drip 2s ease-in-out infinite}
+@keyframes drip{0%,100%{transform:scaleY(.4);transform-origin:top}50%{transform:scaleY(1)}}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+
+/* ============ SECTIONS ============ */
+section{padding:clamp(4.5rem,10vw,8rem) 0;position:relative}
+.kicker{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--primary);font-weight:600;display:flex;align-items:center;gap:.6rem}
+.kicker::before{content:"";width:2.5rem;height:1px;background:var(--primary)}
+h2{font-family:var(--font-display);font-weight:300;font-size:clamp(2rem,4.5vw,3.4rem);line-height:1.1;margin:1rem 0 1.2rem}
+h2 em{font-style:italic;color:var(--accent)}
+.lede{color:var(--ink-dim);max-width:56ch}
+
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s var(--ease-out),transform .9s var(--ease-out)}
+.reveal.in{opacity:1;transform:none}
+
+/* Services */
+.grid-services{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.2rem;margin-top:3rem}
+.card{
+  position:relative;padding:2.2rem 1.9rem;border-radius:20px;overflow:hidden;
+  background:rgba(255,255,255,.75);
+  border:1px solid var(--stroke);
+  box-shadow:0 10px 30px -18px rgba(14,28,46,.25);
+  transition:transform .35s var(--ease-out),border-color .35s,box-shadow .35s;
+}
+.card:hover{transform:translateY(-6px);border-color:rgba(18,115,189,.4);box-shadow:0 22px 44px -20px rgba(14,28,46,.3)}
+.card::before{
+  content:"";position:absolute;top:0;left:10%;right:10%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(58,165,232,.6),transparent);
+}
+.card .icon{
+  width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  background:rgba(18,115,189,.08);border:1px solid rgba(18,115,189,.22);margin-bottom:1.4rem;color:var(--primary);
+}
+.card h3{font-family:var(--font-display);font-weight:400;font-size:1.35rem;margin-bottom:.6rem}
+.card p{color:var(--ink-dim);font-size:.93rem}
+
+/* ============ VOLET 3D ============ */
+.volet-section{background:linear-gradient(180deg,var(--bg) 0%,var(--bg-raise) 50%,var(--bg) 100%)}
+.volet-flex{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;margin-top:7rem}
+@media(max-width:900px){.volet-flex{grid-template-columns:1fr;gap:3rem;margin-top:5.5rem}}
+.volet-stage{perspective:1400px;display:flex;justify-content:center}
+.volet-window{
+  position:relative;width:min(360px,82vw);aspect-ratio:3/4.1;
+  transform:rotateY(-10deg) rotateX(2deg);transform-style:preserve-3d;
+  transition:transform .6s var(--ease-out);
+}
+.volet-stage:hover .volet-window{transform:rotateY(-4deg) rotateX(1deg)}
+/* mur autour */
+.volet-wall{
+  position:absolute;inset:-26px -30px -30px -30px;border-radius:6px;
+  background:linear-gradient(160deg,#e7e4de 0%,#d8d4cd 55%,#c9c5be 100%);
+  box-shadow:0 50px 90px -35px rgba(14,28,46,.55);
+}
+/* fenêtre : dormant alu + vitrage avec intérieur chaleureux */
+.volet-frame{
+  position:absolute;inset:0;border-radius:4px;
+  border:12px solid #2e3540;
+  background:
+    linear-gradient(115deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,.04) 38%,rgba(255,255,255,.30) 50%,rgba(255,255,255,.03) 62%,rgba(255,255,255,.16) 100%),
+    linear-gradient(180deg,#f6b76b 0%,#e2933f 30%,#8a5a28 75%,#3c2a14 100%);
+  box-shadow:inset 0 0 40px rgba(0,0,0,.35);
+}
+.volet-frame::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:10px;transform:translateX(-50%);background:linear-gradient(90deg,#242a33,#3a424e 50%,#242a33)}
+/* la vitre s'assombrit quand le volet ferme (via --dim) */
+.volet-dim{position:absolute;inset:0;background:#0b1017;opacity:var(--dim,0);transition:opacity .15s linear}
+/* coulisses latérales */
+.volet-rail{
+  position:absolute;top:-6px;bottom:-2px;width:16px;z-index:3;
+  background:linear-gradient(90deg,#59616d 0%,#9aa3b0 30%,#6d7683 55%,#454c57 100%);
+  border-radius:2px;box-shadow:inset 0 0 4px rgba(0,0,0,.4);
+}
+.volet-rail.l{left:-15px}.volet-rail.r{right:-15px}
+.volet-rail::after{content:"";position:absolute;top:0;bottom:0;left:6px;width:3px;background:rgba(0,0,0,.35);border-radius:2px}
+/* coffre */
+.volet-coffre{
+  position:absolute;top:-52px;left:-24px;right:-24px;height:56px;z-index:4;
+  border-radius:8px 8px 3px 3px;
+  background:
+    linear-gradient(180deg,#a8b0bc 0%,#8b94a1 18%,#6d7683 45%,#59616d 75%,#4a515c 100%);
+  box-shadow:0 10px 24px -8px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.5);
+}
+.volet-coffre::before,.volet-coffre::after{
+  content:"";position:absolute;top:4px;bottom:4px;width:10px;border-radius:4px;
+  background:linear-gradient(90deg,#4a515c,#6d7683 50%,#4a515c);
+}
+.volet-coffre::before{left:5px}.volet-coffre::after{right:5px}
+.volet-coffre b{
+  position:absolute;left:0;right:0;bottom:6px;height:2px;
+  background:rgba(0,0,0,.3);border-radius:2px;
+}
+/* tablier */
+.volet-shutter{
+  position:absolute;left:-9px;right:-9px;top:-4px;overflow:hidden;height:0%;z-index:2;
+  will-change:height;
+  filter:drop-shadow(0 14px 18px rgba(0,0,0,.45));
+}
+.volet-slats{display:flex;flex-direction:column}
+/* lame alu double paroi réaliste : bombée, jonction fine, micro-reflets */
+.slat{
+  height:24px;flex:none;position:relative;
+  background:
+    linear-gradient(180deg,
+      #cfd6de 0%, #eef2f6 10%, #c3cbd5 26%,
+      #9aa5b2 46%, #7e8996 58%,
+      #a7b1bd 74%, #8d97a4 88%, #5f6873 100%);
+  border-bottom:1.5px solid #3f4650;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75);
+}
+/* micro-perforations d'aération sur la jonction */
+.slat::after{
+  content:"";position:absolute;left:8%;right:8%;bottom:0;height:2px;
+  background:repeating-linear-gradient(90deg,rgba(15,20,26,.55) 0 7px,transparent 7px 18px);
+}
+/* lame finale + joint caoutchouc */
+.volet-final{
+  height:30px;flex:none;border-radius:0 0 5px 5px;position:relative;
+  background:linear-gradient(180deg,#9aa5b2 0%,#c3cbd5 22%,#7e8996 60%,#4a515c 100%);
+  border-top:1px solid #3f4650;
+}
+.volet-final::after{
+  content:"";position:absolute;left:2%;right:2%;bottom:-5px;height:6px;border-radius:0 0 4px 4px;
+  background:linear-gradient(180deg,#22262c,#0e1114);
+}
+/* reflet global glissant sur le tablier */
+.volet-sheen{
+  position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.28) 46%,rgba(255,255,255,.05) 52%,transparent 65%);
+  mix-blend-mode:screen;
+}
+/* appui de fenêtre */
+.volet-sill{
+  position:absolute;left:-30px;right:-30px;bottom:-28px;height:16px;z-index:3;
+  background:linear-gradient(180deg,#f0ede7,#c9c5be);
+  border-radius:2px;box-shadow:0 6px 14px -4px rgba(14,28,46,.35);
+}
+.volet-copy h3{font-family:var(--font-display);font-weight:400;font-size:1.5rem;margin:2rem 0 .5rem}
+.volet-copy h3:first-of-type{margin-top:2rem}
+.volet-copy .feature{display:flex;gap:1rem;margin-top:1.6rem}
+.volet-copy .feature svg{flex:none;color:var(--accent);margin-top:.2rem}
+.volet-copy .feature strong{display:block;font-weight:600;font-size:1.02rem}
+.volet-copy .feature span{color:var(--ink-dim);font-size:.92rem}
+.volet-hint{margin-top:2rem;font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;color:var(--primary);display:flex;align-items:center;gap:.6rem}
+
+/* ============ STATS ============ */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-top:3rem}
+.stat{padding:2rem 1.5rem;border-radius:18px;background:rgba(255,255,255,.7);border:1px solid var(--stroke);text-align:center}
+.stat b{display:block;font-family:var(--font-display);font-weight:300;font-size:clamp(2.2rem,4vw,3.2rem);color:var(--primary);font-variant-numeric:tabular-nums}
+.stat span{color:var(--ink-dim);font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
+
+/* ============ RÉALISATIONS ============ */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:3rem}
+@media(max-width:900px){.gallery{grid-template-columns:1fr}}
+.gallery figure{
+  position:relative;border-radius:20px;overflow:hidden;margin:0;
+  border:1px solid var(--stroke);box-shadow:0 14px 34px -20px rgba(14,28,46,.35);
+  aspect-ratio:3/4;
+}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease-out)}
+.gallery figure:hover img{transform:scale(1.06)}
+.gallery figcaption{
+  position:absolute;left:0;right:0;bottom:0;padding:2.2rem 1.4rem 1.2rem;
+  background:linear-gradient(180deg,transparent,rgba(10,20,34,.78));
+  color:#fff;font-size:.9rem;font-weight:500;letter-spacing:.02em;
+}
+.gallery figure:nth-child(2){transform:translateY(2rem)}
+@media(max-width:900px){.gallery figure:nth-child(2){transform:none}}
+
+/* ============ PROCESS ============ */
+.steps{margin-top:3rem;display:grid;gap:0}
+.step{
+  display:grid;grid-template-columns:80px 1fr;gap:1.5rem;padding:2rem 0;
+  border-bottom:1px solid var(--stroke);align-items:start;
+}
+.step:last-child{border-bottom:0}
+.step-num{font-family:var(--font-display);font-style:italic;font-weight:300;font-size:2.6rem;color:var(--accent);line-height:1}
+.step h3{font-family:var(--font-display);font-weight:400;font-size:1.4rem;margin-bottom:.4rem}
+.step p{color:var(--ink-dim);max-width:60ch}
+
+/* ============ CONTACT ============ */
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:4rem;margin-top:3rem}
+@media(max-width:900px){.contact-grid{grid-template-columns:1fr;gap:2.5rem}}
+.contact-info div{display:flex;align-items:center;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--stroke)}
+.contact-info svg{color:var(--primary);flex:none}
+.contact-info a{text-decoration:none;color:var(--ink);min-height:44px;display:flex;align-items:center}
+.contact-info a:hover{color:var(--primary)}
+form{display:grid;gap:1.2rem}
+.field{display:grid;gap:.45rem}
+.field label{font-size:.85rem;font-weight:500;color:var(--ink)}
+.field label .req{color:var(--accent)}
+.field input,.field textarea,.field select{
+  width:100%;min-height:52px;padding:.9rem 1.1rem;border-radius:12px;
+  background:#fff;border:1px solid var(--stroke);color:var(--ink);
+  font-family:var(--font-body);font-size:1rem;transition:border-color .2s,box-shadow .2s;
+}
+.field textarea{min-height:130px;resize:vertical}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(18,115,189,.15)}
+.field .err{display:none;color:var(--error);font-size:.82rem}
+.field.invalid input,.field.invalid textarea{border-color:var(--error)}
+.field.invalid .err{display:block}
+.form-status{display:none;padding:1rem 1.2rem;border-radius:12px;font-size:.92rem}
+.form-status.ok{display:block;background:rgba(29,138,95,.08);border:1px solid rgba(29,138,95,.35);color:var(--success)}
+
+/* ============ FOOTER ============ */
+footer{border-top:1px solid var(--stroke);padding:2.5rem 0;color:var(--ink-dim);font-size:.88rem}
+.footer-inner{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center}
+
+/* ============ RESPONSIVE / MOTION ============ */
+@media(max-width:760px){
+  .nav-links{display:none}
+  .logo{font-size:1.05rem}
+  .nav .btn{padding:.6rem 1.1rem;font-size:.85rem;min-height:44px;white-space:nowrap}
+  .step{grid-template-columns:56px 1fr;gap:1rem}
+  .step-num{font-size:2rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Passer au contenu principal</a>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="#" aria-label="Lumière & Verre — accueil">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18M3 12h18" stroke-opacity=".5"/><path d="M6 6l4 4" stroke="#7fd4ff"/></svg>
+      Lumière <em style="color:var(--accent);font-style:italic">&amp;</em> Verre
+    </a>
+    <nav aria-label="Navigation principale">
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#volets">Volets roulants</a></li>
+        <li><a href="#realisations">Réalisations</a></li>
+        <li><a href="#process">Méthode</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary" href="#contact">Devis gratuit</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" aria-label="Introduction">
+  <img class="hero-bg" src="hero.jpg" alt="Maison moderne équipée d'une grande baie vitrée et d'un volet roulant aluminium" width="1150" height="916" fetchpriority="high">
+  <div class="wrap hero-content">
+    <p class="hero-kicker">Confort · Sécurité · Esthétique</p>
+    <h1>Vitrage <em>&amp;</em> volet roulant</h1>
+    <p>Des solutions sur mesure pour votre habitat. Vitrages haute performance et volets roulants motorisés, posés par des artisans depuis plus de 20 ans.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#contact">Demander un devis
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="btn btn-ghost" href="#services">Découvrir nos services</a>
+    </div>
+    <div class="hero-badges">
+      <div class="badge">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 3v18M7 7l3 3"/></svg>
+        <div><b>Vitrage</b><span>Isolation &amp; clarté</span></div>
+      </div>
+      <div class="badge">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v12h14V8M5 11h14M5 14h14M5 17h14"/></svg>
+        <div><b>Volet roulant</b><span>Sécurité &amp; confort</span></div>
+      </div>
+      <div class="badge">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+        <div><b>Qualité</b><span>Durabilité &amp; fiabilité</span></div>
+      </div>
+    </div>
+  </div>
+  <a class="hero-scroll" href="#services">Défiler</a>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section id="services">
+  <div class="wrap">
+    <p class="kicker reveal">Nos expertises</p>
+    <h2 class="reveal">Le verre dans tous ses <em>états</em></h2>
+    <p class="lede reveal">De la simple vitre au double vitrage phonique, du miroir sur mesure à la crédence en verre laqué — un seul interlocuteur, un travail d'orfèvre.</p>
+    <div class="grid-services">
+      <article class="card reveal">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 3v18M7 7l3 3" /></svg></div>
+        <h3>Vitrerie &amp; remplacement</h3>
+        <p>Remplacement de vitrage cassé, simple, double ou triple vitrage, survitrage. Intervention rapide, finitions impeccables.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 5h16v12H4zM4 17l3 4M20 17l-3 4M8 9l2 2M13 8l3 3"/></svg></div>
+        <h3>Miroiterie sur mesure</h3>
+        <p>Miroirs découpés au millimètre, parois de douche, crédences, garde-corps et dessus de table en verre trempé.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v12h14V8M5 11h14M5 14h14M5 17h14"/></svg></div>
+        <h3>Volets roulants</h3>
+        <p>Pose, motorisation et dépannage de volets roulants alu ou PVC. Commande radio, connectée ou solaire.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Dépannage &amp; urgence</h3>
+        <p>Bris de glace, volet bloqué, effraction : mise en sécurité rapide 7j/7 et remplacement dans les meilleurs délais.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VOLETS 3D ============ -->
+<section id="volets" class="volet-section">
+  <div class="wrap">
+    <p class="kicker reveal">Volets roulants</p>
+    <h2 class="reveal">Des volets roulants <em>sur mesure</em></h2>
+    <div class="volet-flex">
+      <div class="volet-stage reveal" aria-hidden="true">
+        <div class="volet-window" id="volet-window">
+          <div class="volet-wall"></div>
+          <div class="volet-frame"><div class="volet-dim" id="volet-dim"></div></div>
+          <div class="volet-rail l"></div>
+          <div class="volet-rail r"></div>
+          <div class="volet-shutter" id="shutter">
+            <div class="volet-slats" id="slats"></div>
+            <div class="volet-sheen"></div>
+          </div>
+          <div class="volet-coffre"><b></b></div>
+          <div class="volet-sill"></div>
+        </div>
+      </div>
+      <div class="volet-copy reveal">
+        <div class="feature">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg>
+          <div><strong>Isolation thermique &amp; phonique</strong><span>Jusqu'à 15 % d'économie de chauffage grâce aux lames double paroi injectées de mousse.</span></div>
+        </div>
+        <div class="feature">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          <div><strong>Motorisation connectée</strong><span>Pilotage à distance, scénarios horaires et détection d'obstacle. Compatible domotique.</span></div>
+        </div>
+        <div class="feature">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
+          <div><strong>Sécurité renforcée</strong><span>Verrous automatiques anti-relevage : un vrai frein à l'effraction, certifié.</span></div>
+        </div>
+        <p class="volet-hint"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg> Le volet suit votre défilement</p>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat reveal"><b data-count="20">0</b><span>ans de métier</span></div>
+      <div class="stat reveal"><b data-count="2400">0</b><span>chantiers réalisés</span></div>
+      <div class="stat reveal"><b data-count="48">0</b><span>h délai d'urgence max</span></div>
+      <div class="stat reveal"><b data-count="10">0</b><span>ans de garantie</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RÉALISATIONS ============ -->
+<section id="realisations" aria-label="Nos réalisations">
+  <div class="wrap">
+    <p class="kicker reveal">Réalisations</p>
+    <h2 class="reveal">Nos chantiers parlent <em>d'eux-mêmes</em></h2>
+    <p class="lede reveal">Baies vitrées, façades verrières, menuiseries aluminium : un aperçu de nos dernières installations.</p>
+    <div class="gallery">
+      <figure class="reveal">
+        <img src="img1.webp" alt="Façade de maison moderne avec grandes fenêtres vitrées au coucher du soleil" loading="lazy" width="736" height="1104">
+        <figcaption>Façade vitrée — villa contemporaine</figcaption>
+      </figure>
+      <figure class="reveal">
+        <img src="img2.jpg" alt="Baies vitrées coulissantes en aluminium sur une maison au bardage bois" loading="lazy" width="832" height="1248">
+        <figcaption>Coulissants aluminium — extension bois</figcaption>
+      </figure>
+      <figure class="reveal">
+        <img src="img3.jpg" alt="Mur de verre toute hauteur ouvrant un salon sur le jardin" loading="lazy" width="736" height="1177">
+        <figcaption>Verrière toute hauteur — séjour sur jardin</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section id="process">
+  <div class="wrap">
+    <p class="kicker reveal">Notre méthode</p>
+    <h2 class="reveal">Simple, précis, <em>sans surprise</em></h2>
+    <div class="steps">
+      <div class="step reveal"><span class="step-num" aria-hidden="true">01</span><div><h3>Visite &amp; prise de cotes</h3><p>Déplacement gratuit. Nous mesurons au millimètre et vous conseillons sur les vitrages et matériaux adaptés à votre budget.</p></div></div>
+      <div class="step reveal"><span class="step-num" aria-hidden="true">02</span><div><h3>Devis transparent</h3><p>Un devis détaillé sous 48 h, prix ferme, sans coût caché. Vous savez exactement ce que vous payez.</p></div></div>
+      <div class="step reveal"><span class="step-num" aria-hidden="true">03</span><div><h3>Fabrication sur mesure</h3><p>Vos vitrages et volets sont fabriqués en atelier français selon vos cotes exactes.</p></div></div>
+      <div class="step reveal"><span class="step-num" aria-hidden="true">04</span><div><h3>Pose &amp; garantie</h3><p>Installation soignée, chantier laissé propre, et garantie 10 ans sur la pose. On ne part que quand c'est parfait.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="volet-section">
+  <div class="wrap">
+    <p class="kicker reveal">Contact</p>
+    <h2 class="reveal">Parlons de votre <em>projet</em></h2>
+    <p class="lede reveal">Réponse sous 24 h ouvrées. Devis et déplacement gratuits.</p>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <div>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>
+          <a href="tel:+33600000000">06 00 00 00 00</a>
+        </div>
+        <div>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          <a href="mailto:contact@lumiere-verre.fr">contact@lumiere-verre.fr</a>
+        </div>
+        <div>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 10-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <span>Île-de-France &amp; alentours</span>
+        </div>
+        <div>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          <span>Lun–Sam · 8h–19h · Urgences 7j/7</span>
+        </div>
+      </div>
+      <form class="reveal" id="quote-form" novalidate>
+        <div class="field">
+          <label for="f-name">Nom complet <span class="req" aria-hidden="true">*</span></label>
+          <input id="f-name" name="name" type="text" required autocomplete="name">
+          <span class="err" id="f-name-err">Veuillez indiquer votre nom.</span>
+        </div>
+        <div class="field">
+          <label for="f-phone">Téléphone <span class="req" aria-hidden="true">*</span></label>
+          <input id="f-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel">
+          <span class="err" id="f-phone-err">Veuillez indiquer un numéro pour vous rappeler.</span>
+        </div>
+        <div class="field">
+          <label for="f-email">E-mail</label>
+          <input id="f-email" name="email" type="email" autocomplete="email">
+          <span class="err" id="f-email-err">Cette adresse e-mail semble invalide.</span>
+        </div>
+        <div class="field">
+          <label for="f-msg">Votre besoin <span class="req" aria-hidden="true">*</span></label>
+          <textarea id="f-msg" name="message" required placeholder="Ex. : remplacement d'un double vitrage 120×90, volet roulant bloqué…"></textarea>
+          <span class="err" id="f-msg-err">Décrivez brièvement votre besoin pour préparer le devis.</span>
+        </div>
+        <p class="form-status ok" id="form-ok" role="status">Merci ! Votre demande est bien envoyée — nous vous rappelons sous 24 h ouvrées.</p>
+        <button class="btn btn-primary" type="submit" id="submit-btn">Envoyer ma demande</button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>© 2026 Lumière &amp; Verre — Vitrerie &amp; volets roulants</span>
+    <span>Devis gratuit · Garantie décennale · Artisan certifié</span>
+  </div>
+</footer>
+
+<script type="module">
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- Scroll reveals ---------- */
+const revealEls = [...document.querySelectorAll('.reveal')];
+revealEls.forEach((el,i)=>{ el.style.transitionDelay = (i%4)*0.08+'s'; });
+function checkReveals(){
+  const vh = innerHeight;
+  for(const el of revealEls){
+    if(el.classList.contains('in')) continue;
+    const r = el.getBoundingClientRect();
+    if(r.top < vh*0.92 && r.bottom > 0) el.classList.add('in');
+  }
+}
+addEventListener('scroll', checkReveals, {passive:true});
+addEventListener('resize', checkReveals);
+addEventListener('load', checkReveals);
+checkReveals();
+
+/* ---------- Volet roulant : build slats + scroll-driven ---------- */
+const slats = document.getElementById('slats');
+for(let i=0;i<24;i++){ const d=document.createElement('div'); d.className='slat'; slats.appendChild(d); }
+const fin=document.createElement('div'); fin.className='volet-final'; slats.appendChild(fin);
+const shutter = document.getElementById('shutter');
+const voletDim = document.getElementById('volet-dim');
+const voletSection = document.getElementById('volets');
+let targetP = 0, currentP = 0;
+function shutterTarget(){
+  const r = voletSection.getBoundingClientRect();
+  const vh = innerHeight;
+  targetP = Math.min(1, Math.max(0, (vh*0.9 - r.top) / (vh*1.2)));
+}
+if(reduced){ shutter.style.height='60%'; voletDim.style.setProperty('opacity',.4); }
+else{
+  addEventListener('scroll', shutterTarget, {passive:true});
+  shutterTarget();
+  (function animShutter(){
+    // amortissement : le tablier "suit" le scroll avec une inertie réaliste
+    currentP += (targetP - currentP)*0.022;
+    const h = currentP*97;
+    shutter.style.height = h.toFixed(2)+'%';
+    voletDim.style.opacity = (currentP*0.75).toFixed(3);
+    requestAnimationFrame(animShutter);
+  })();
+}
+
+/* ---------- Compteurs ---------- */
+const counters = [...document.querySelectorAll('[data-count]')];
+function checkCounters(){
+  const vh = innerHeight;
+  for(const el of counters){
+    if(el.dataset.done) continue;
+    const r = el.getBoundingClientRect();
+    if(r.top > vh*0.95 || r.bottom < 0) continue;
+    el.dataset.done = '1';
+    const end = +el.dataset.count, dur = reduced?1:1400, t0 = performance.now();
+    const tick = t=>{
+      const p = Math.min(1,(t-t0)/dur), eased = 1-Math.pow(1-p,3);
+      el.textContent = Math.round(end*eased).toLocaleString('fr-FR');
+      if(p<1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+}
+addEventListener('scroll', checkCounters, {passive:true});
+addEventListener('load', checkCounters);
+checkCounters();
+
+/* ---------- Formulaire ---------- */
+const form = document.getElementById('quote-form');
+function validate(field, ok){ field.closest('.field').classList.toggle('invalid', !ok); return ok; }
+form.addEventListener('submit', e=>{
+  e.preventDefault();
+  const name=form.name, phone=form.phone, email=form.email, msg=form.message;
+  let ok = true;
+  ok &= validate(name, name.value.trim().length>1);
+  ok &= validate(phone, /^[\d +().-]{8,}$/.test(phone.value.trim()));
+  ok &= validate(email, !email.value.trim() || /^\S+@\S+\.\S+$/.test(email.value));
+  ok &= validate(msg, msg.value.trim().length>5);
+  if(!ok) return;
+  const btn=document.getElementById('submit-btn');
+  btn.disabled=true; btn.textContent='Envoi en cours…';
+  setTimeout(()=>{ // à brancher sur votre backend / service d'e-mail
+    document.getElementById('form-ok').style.display='block';
+    btn.textContent='Demande envoyée ✓';
+    form.querySelectorAll('input,textarea').forEach(i=>i.value='');
+  }, 900);
+});
+['name','phone','email','message'].forEach(n=>{
+  form[n].addEventListener('blur', ()=>{ if(form[n].closest('.field').classList.contains('invalid')) form.requestSubmit; });
+});
+
+</script>
+</body>
+</html>
